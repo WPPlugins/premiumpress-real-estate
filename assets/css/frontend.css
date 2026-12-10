@@ -1,0 +1,1504 @@
+/*
+ * PremiumPress Directory — front end.
+ * Everything is scoped under .ppd and takes its colours and fonts from the
+ * active theme (block-theme presets where they exist, sensible fallbacks
+ * otherwise), so listings look native in any theme.
+ */
+
+.ppd {
+	--ppd-text: var(--wp--preset--color--contrast, currentColor);
+	--ppd-muted: color-mix(in srgb, currentColor 62%, transparent);
+	--ppd-line: color-mix(in srgb, currentColor 14%, transparent);
+	--ppd-soft: color-mix(in srgb, currentColor 5%, transparent);
+	--ppd-radius: 10px;
+	--ppd-gap: 24px;
+	box-sizing: border-box;
+}
+
+.ppd *,
+.ppd *::before,
+.ppd *::after {
+	box-sizing: inherit;
+}
+
+/* ---- Chips ---- */
+
+.ppd-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	list-style: none;
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+.ppd-chips li {
+	margin: 0;
+}
+
+.ppd-chip {
+	display: inline-block;
+	padding: 4px 12px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 999px;
+	font-size: 0.85em;
+	line-height: 1.5;
+	text-decoration: none;
+	color: inherit;
+}
+
+.ppd-chip:hover,
+.ppd-chip:focus-visible {
+	border-color: currentColor;
+}
+
+/* ---- Badges ---- */
+
+.ppd-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: middle;
+}
+
+.ppd-badge.is-open {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.ppd-badge.is-closed {
+	background: #f1f5f9;
+	color: #475569;
+}
+
+/* ---- Single listing ---- */
+
+.ppd-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 8px;
+	margin: 0 0 var(--ppd-gap);
+}
+
+.ppd-gallery__item {
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: var(--ppd-radius);
+}
+
+.ppd-gallery__item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+
+.ppd-gallery__item:hover img {
+	transform: scale(1.04);
+}
+
+/* Themes give content very different widths (Twenty Twenty-Five ~650px, Astra
+   ~1200px), so the sidebar responds to the space the listing actually has. */
+.ppd-single {
+	container-type: inline-size;
+}
+
+.ppd-single__body {
+	display: grid;
+	gap: var(--ppd-gap);
+}
+
+@container (min-width: 760px) {
+	.ppd-single__body:has(.ppd-single__side) {
+		grid-template-columns: minmax(0, 1fr) 300px;
+		align-items: start;
+	}
+}
+
+.ppd-single__main > :first-child {
+	margin-top: 0;
+}
+
+.ppd-single__side {
+	display: grid;
+	gap: 16px;
+}
+
+.ppd-card-box {
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	padding: 18px 20px;
+	background: var(--ppd-soft);
+}
+
+.ppd-card-box__title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0 0 12px;
+	font-size: 1rem;
+	line-height: 1.3;
+}
+
+.ppd-details {
+	margin: 0;
+}
+
+.ppd-details dt {
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--ppd-muted);
+	margin: 12px 0 2px;
+}
+
+.ppd-details dt:first-child {
+	margin-top: 0;
+}
+
+.ppd-details dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.ppd-hours-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+	margin: 0;
+}
+
+.ppd-hours-table th,
+.ppd-hours-table td {
+	padding: 5px 0;
+	border: 0;
+	background: none;
+	text-align: left;
+	font-weight: 400;
+}
+
+.ppd-hours-table td {
+	text-align: right;
+}
+
+.ppd-hours-table tr.is-today th,
+.ppd-hours-table tr.is-today td {
+	font-weight: 700;
+}
+
+/* ---- Listings grid ---- */
+
+.ppd-grid-list {
+	display: grid;
+	grid-template-columns: repeat(var(--ppd-cols, 3), minmax(0, 1fr));
+	gap: var(--ppd-gap);
+}
+
+/* Same idea for the grid: columns follow the width of the block, not the screen. */
+.ppd:has(> .ppd-grid-list) {
+	container-type: inline-size;
+}
+
+@container (max-width: 720px) {
+	.ppd-grid-list {
+		grid-template-columns: repeat(min(var(--ppd-cols, 3), 2), minmax(0, 1fr));
+	}
+}
+
+@container (max-width: 460px) {
+	.ppd-grid-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.ppd-card {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	overflow: hidden;
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ppd-card:hover {
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	transform: translateY(-2px);
+}
+
+.ppd-card__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	background: var(--ppd-soft);
+}
+
+.ppd-card__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.ppd-card__media .ppd-badge {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+}
+
+.ppd-card__placeholder {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	color: var(--ppd-muted);
+}
+
+.ppd-card__body {
+	padding: 14px 16px 16px;
+}
+
+.ppd-card__cat {
+	margin: 0 0 4px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--ppd-muted);
+}
+
+.ppd-card__title {
+	margin: 0 0 4px;
+	font-size: 1.1rem;
+	line-height: 1.3;
+}
+
+.ppd-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ppd-card__title a:hover,
+.ppd-card__title a:focus-visible {
+	text-decoration: underline;
+}
+
+.ppd-card__place,
+.ppd-card__excerpt {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--ppd-muted);
+}
+
+.ppd-card__excerpt {
+	margin-top: 8px;
+}
+
+.ppd-pagination {
+	margin-top: var(--ppd-gap);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.ppd-pagination .page-numbers {
+	padding: 6px 12px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 6px;
+	text-decoration: none;
+	color: inherit;
+}
+
+.ppd-pagination .page-numbers.current {
+	border-color: currentColor;
+	font-weight: 700;
+}
+
+.ppd-empty {
+	padding: 24px;
+	border: 1px dashed var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	text-align: center;
+	color: var(--ppd-muted);
+}
+
+.ppd-card__facts {
+	margin: 0 0 4px;
+	font-size: 0.95rem; /* the theme's body size is too big next to the card title */
+	line-height: 1.4;
+	font-weight: 700;
+}
+
+/* ---- Search ---- */
+
+.ppd-search__form {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 12px 14px;
+	align-items: end;
+	padding: 18px;
+	margin-bottom: 18px;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	background: var(--ppd-soft);
+}
+
+.ppd-search__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.ppd-search__field--q {
+	grid-column: span 2;
+}
+
+@container (max-width: 520px) {
+	.ppd-search__field--q {
+		grid-column: auto;
+	}
+}
+
+.ppd-search {
+	container-type: inline-size;
+}
+
+.ppd-search__field label,
+.ppd-search__field legend,
+.ppd-sort label {
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+.ppd-search__form input[type="search"],
+.ppd-search__form input[type="text"],
+.ppd-search__form input[type="number"],
+.ppd-search__form select,
+.ppd-sort select {
+	width: 100%;
+	min-height: 42px;
+	padding: 8px 10px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base, #fff);
+	color: inherit;
+	font: inherit;
+	font-size: 0.95rem;
+}
+
+.ppd-sort select {
+	width: auto;
+	min-height: 36px;
+}
+
+.ppd-search__near {
+	display: flex;
+	gap: 6px;
+}
+
+.ppd-search__near input {
+	flex: 1;
+	min-width: 0;
+}
+
+.ppd-locate {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 42px;
+	padding: 0 12px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base, #fff);
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.ppd-search__near input + .ppd-locate span {
+	/* Icon only when it sits next to a text box; the label stays for screen readers. */
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+
+.ppd-locate.is-active {
+	/* Themes' accent colours are often too pale for text, so stay with the text colour. */
+	border-color: currentColor;
+	background: var(--ppd-soft);
+	font-weight: 600;
+}
+
+.ppd-search__actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.ppd-button {
+	min-height: 42px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--wp--preset--color--contrast, #1e1e1e);
+	color: var(--wp--preset--color--base, #fff);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.ppd-search__reset {
+	font-size: 0.9rem;
+	color: inherit;
+}
+
+.ppd-search__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin-bottom: 14px;
+}
+
+.ppd-search__count {
+	margin: 0;
+	font-weight: 600;
+}
+
+.ppd-sort {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.ppd-notice {
+	padding: 10px 14px;
+	border-left: 3px solid #d97706;
+	background: #fffbeb;
+	color: #78350f;
+	border-radius: 4px;
+}
+
+.ppd-card__distance {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 8px;
+	border-radius: 999px;
+	background: var(--ppd-soft);
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: inherit;
+}
+
+/* ---- Maps ---- */
+
+.ppd-map {
+	width: 100%;
+	border-radius: var(--ppd-radius);
+	overflow: hidden;
+	border: 1px solid var(--ppd-line);
+	z-index: 0;
+}
+
+.ppd-map--results {
+	height: 380px;
+	margin-bottom: var(--ppd-gap);
+}
+
+.ppd-map--single {
+	height: 220px;
+}
+
+@container (max-width: 520px) {
+	.ppd-map--results {
+		height: 280px;
+	}
+}
+
+/* Themes often style every img; keep Leaflet's tiles and markers untouched. */
+.ppd-map img {
+	max-width: none !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+}
+
+.ppd-card-box--map {
+	padding: 0;
+	overflow: hidden;
+}
+
+.ppd-card-box--map .ppd-map {
+	border: 0;
+	border-radius: 0;
+}
+
+.ppd-directions {
+	display: block;
+	padding: 10px 16px;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+/* ---- Alerts ---- */
+
+.ppd-alert {
+	padding: 12px 16px;
+	margin: 0 0 18px;
+	border-radius: 8px;
+	border-left: 4px solid;
+}
+
+.ppd-alert--success {
+	background: #ecfdf5;
+	border-color: #10b981;
+	color: #065f46;
+}
+
+.ppd-alert--error {
+	background: #fef2f2;
+	border-color: #ef4444;
+	color: #7f1d1d;
+}
+
+/* ---- Forms ---- */
+
+.ppd-hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.ppd-form {
+	display: grid;
+	gap: 18px;
+}
+
+.ppd-form--compact {
+	gap: 10px;
+}
+
+.ppd-form__group {
+	margin: 0;
+	padding: 18px 20px;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+}
+
+.ppd-form__group > legend {
+	padding: 0 6px;
+	font-weight: 700;
+}
+
+.ppd-form__row {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 12px 16px;
+}
+
+.ppd-form__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0 0 10px;
+	min-width: 0;
+	border: 0;
+	padding: 0;
+}
+
+.ppd-form__field--wide {
+	grid-column: 1 / -1;
+}
+
+.ppd-form__field label,
+.ppd-form__field legend {
+	font-size: 0.85rem;
+	font-weight: 600;
+	padding: 0;
+}
+
+.ppd-form input[type="text"],
+.ppd-form input[type="email"],
+.ppd-form input[type="tel"],
+.ppd-form input[type="url"],
+.ppd-form input[type="number"],
+.ppd-form input[type="time"],
+.ppd-form select,
+.ppd-form textarea {
+	width: 100%;
+	min-height: 42px;
+	padding: 8px 10px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 8px;
+	background: var(--wp--preset--color--base, #fff);
+	color: inherit;
+	font: inherit;
+	font-size: 0.95rem;
+}
+
+.ppd-form input[type="time"] {
+	width: auto;
+}
+
+.ppd-form__checks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+}
+
+.ppd-form__checks label,
+.ppd-form__radio {
+	font-weight: 400;
+	display: block;
+}
+
+.ppd-form__help {
+	font-size: 0.8rem;
+	color: var(--ppd-muted);
+}
+
+.ppd-form__hours {
+	border-collapse: collapse;
+}
+
+.ppd-form__hours th,
+.ppd-form__hours td {
+	padding: 4px 12px 4px 0;
+	border: 0;
+	text-align: left;
+	font-weight: 400;
+}
+
+.ppd-form__thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.ppd-form__thumbs img {
+	width: 72px;
+	height: 72px;
+	object-fit: cover;
+	border-radius: 6px;
+}
+
+.ppd-form__actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+}
+
+.ppd-req {
+	color: #b91c1c;
+}
+
+.ppd-button--ghost {
+	background: transparent;
+	color: inherit;
+	border: 1px solid var(--ppd-line);
+}
+
+a.ppd-button {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+}
+
+.ppd-signin {
+	padding: 24px;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	text-align: center;
+}
+
+/* ---- Disclosure (review form, report) ---- */
+
+.ppd-disclosure > summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.ppd-disclosure[open] > summary {
+	margin-bottom: 12px;
+}
+
+.ppd-report > summary {
+	font-weight: 400;
+	font-size: 0.85rem;
+	color: var(--ppd-muted);
+}
+
+/* ---- Listing page extras ---- */
+
+.ppd-single__bar {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.ppd-single__bar .ppd-chips {
+	margin: 0;
+}
+
+.ppd-chip--featured {
+	background: #fef3c7;
+	border-color: #f59e0b;
+	color: #78350f;
+}
+
+.ppd-chip--rating {
+	font-weight: 600;
+}
+
+/* ---- Favourites ---- */
+
+.ppd-fav-form {
+	margin: 0;
+}
+
+.ppd-fav {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 1px solid var(--ppd-line);
+	border-radius: 999px;
+	background: var(--wp--preset--color--base, #fff);
+	color: inherit;
+	cursor: pointer;
+}
+
+.ppd-fav svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+}
+
+.ppd-fav.is-on {
+	color: #e11d48;
+	border-color: #fecdd3;
+}
+
+.ppd-fav.is-on svg {
+	fill: currentColor;
+}
+
+.ppd-card {
+	position: relative;
+}
+
+.ppd-fav-form--card {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 1;
+}
+
+.ppd-badge--featured {
+	background: #fef3c7;
+	color: #78350f;
+}
+
+.ppd .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+/* ---- Reviews ---- */
+
+.ppd-section-title {
+	font-size: 1.3rem;
+	margin: 32px 0 12px;
+}
+
+.ppd-reviews__summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.ppd-reviews__avg {
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.ppd-stars {
+	color: #d1d5db;
+	letter-spacing: 1px;
+}
+
+.ppd-star.is-on {
+	color: #f59e0b;
+}
+
+.ppd-reviews__list {
+	list-style: none;
+	margin: 0 0 18px;
+	padding: 0;
+}
+
+.ppd-review {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--ppd-line);
+}
+
+.ppd-review__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0;
+}
+
+.ppd-review__head time {
+	color: var(--ppd-muted);
+	font-size: 0.85rem;
+}
+
+.ppd-review__text {
+	margin: 6px 0 0;
+}
+
+/* Star picker: radios in reverse order so CSS can light up "this and below". */
+.ppd-rate {
+	display: inline-flex;
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.ppd-rate legend {
+	font-size: 0.85rem;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.ppd-rate input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.ppd-rate label {
+	font-size: 1.8rem;
+	line-height: 1;
+	color: #d1d5db;
+	cursor: pointer;
+}
+
+.ppd-rate input:checked ~ label,
+.ppd-rate label:hover,
+.ppd-rate label:hover ~ label {
+	color: #f59e0b;
+}
+
+.ppd-rate input:focus-visible + label {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+/* ---- My listings ---- */
+
+.ppd-account__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.ppd-account__title {
+	margin: 0;
+	font-size: 1.3rem;
+}
+
+.ppd-account__title--saved {
+	margin: 36px 0 16px;
+}
+
+.ppd-account__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+}
+
+.ppd-account__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--ppd-line);
+}
+
+.ppd-account__item:last-child {
+	border-bottom: 0;
+}
+
+.ppd-account__thumb img {
+	width: 56px;
+	height: 56px;
+	object-fit: cover;
+	border-radius: 6px;
+	display: block;
+}
+
+.ppd-account__thumb:empty {
+	width: 56px;
+	height: 56px;
+	border-radius: 6px;
+	background: var(--ppd-soft);
+}
+
+.ppd-account__main {
+	flex: 1;
+	min-width: 180px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.ppd-account__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	font-size: 0.85rem;
+	color: var(--ppd-muted);
+}
+
+.ppd-account__actions {
+	display: flex;
+	gap: 14px;
+	font-size: 0.9rem;
+}
+
+.ppd-account__delete {
+	color: #b91c1c;
+}
+
+.ppd-status {
+	font-weight: 600;
+}
+
+.ppd-status--live {
+	color: #047857;
+}
+
+.ppd-status--pending {
+	color: #b45309;
+}
+
+.ppd-status--expired,
+.ppd-status--draft {
+	color: #6b7280;
+}
+
+/* ---- Owner replies under reviews ---- */
+
+.ppd-review__reply {
+	margin: 10px 0 0 16px;
+	padding: 10px 14px;
+	border-left: 3px solid var(--ppd-line);
+	background: var(--ppd-soft, rgba(0, 0, 0, 0.03));
+	border-radius: 0 8px 8px 0;
+}
+
+.ppd-review__reply-head {
+	margin: 0;
+	font-size: 0.9rem;
+}
+
+.ppd-review__reply .ppd-review__text {
+	margin-top: 4px;
+}
+
+.ppd-review__reply-form {
+	margin-top: 8px;
+	font-size: 0.9rem;
+}
+
+/* ---- Opening hours on the submit form: one row per day that wraps instead of squeezing ---- */
+
+.ppd-form__hours,
+.ppd-form__hours tbody {
+	display: block;
+	width: 100%;
+	font-size: 0.9rem;
+}
+
+.ppd-form__hours tr {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	padding: 6px 0;
+	border-bottom: 1px solid var(--ppd-line);
+}
+
+.ppd-form__hours tr:last-child {
+	border-bottom: 0;
+}
+
+.ppd-form__hours th,
+.ppd-form__hours td {
+	display: block;
+	padding: 0;
+}
+
+.ppd-form__hours th {
+	flex: 0 0 6.5em;
+	font-weight: 600;
+}
+
+.ppd-form__hours td {
+	white-space: nowrap;
+}
+
+.ppd-form__hours label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 400;
+}
+
+.ppd-form .ppd-form__hours input[type="time"] {
+	width: 7.6em;
+	min-height: 38px;
+	padding: 6px 8px;
+}
+
+/* ---- Pin map on the submit form ---- */
+
+.ppd-form__map {
+	height: 280px;
+	margin-top: 4px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 8px;
+}
+
+.ppd-form__map img {
+	max-width: none;
+}
+
+.ppd-form__field .ppd-form__label {
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+/* Category, location and tag pages on classic themes */
+.ppd-archive { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding: 32px 20px 56px; }
+.ppd-archive__head { margin-bottom: 20px; }
+.ppd-archive__title { margin: 0 0 8px; }
+.ppd-archive__desc { color: inherit; opacity: .8; max-width: 720px; }
+
+/* ---- Listing page (the Directory theme's layout) ---- */
+
+.ppd-single__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	padding-bottom: 14px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid var(--ppd-line);
+	font-size: 0.85rem;
+}
+
+.ppd-crumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	color: var(--ppd-muted);
+	min-width: 0;
+}
+
+.ppd-crumbs a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.ppd-crumbs a:hover {
+	text-decoration: underline;
+}
+
+.ppd-crumbs [aria-current] {
+	color: var(--ppd-text);
+	font-weight: 600;
+}
+
+.ppd-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.ppd-action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 34px;
+	padding: 0 12px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.ppd-action:hover,
+.ppd-action:focus-visible {
+	border-color: currentColor;
+}
+
+.ppd-actions .ppd-fav {
+	width: 34px;
+	height: 34px;
+}
+
+.ppd-actions .ppd-fav svg {
+	width: 16px;
+	height: 16px;
+}
+
+.ppd-single__layout {
+	display: grid;
+	gap: 0 32px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 860px) {
+	.ppd-single__layout {
+		grid-template-columns: minmax(0, 1fr) 320px;
+		grid-template-rows: auto auto 1fr;
+	}
+	.ppd-single__hero,
+	.ppd-single__head,
+	.ppd-single__body {
+		grid-column: 1;
+	}
+	.ppd-single__side {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		position: sticky;
+		top: 24px;
+		align-self: start;
+	}
+}
+
+.ppd-single__hero {
+	margin: 0 0 16px;
+	border-radius: var(--ppd-radius);
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	background: var(--ppd-soft);
+}
+
+.ppd-single__hero img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ppd-single__head .ppd-gallery {
+	grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+	margin-bottom: 18px;
+}
+
+.ppd-single .ppd-single__title {
+	margin: 6px 0 8px;
+	font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+	line-height: 1.15;
+}
+
+.ppd-single__price {
+	margin: 0 0 10px;
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.ppd-single__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 16px;
+	list-style: none;
+	margin: 0 0 24px;
+	padding: 0;
+	font-size: 0.88rem;
+}
+
+.ppd-single__meta li {
+	margin: 0;
+}
+
+.ppd-single__meta a {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.ppd-single__meta a:hover {
+	text-decoration: underline;
+}
+
+.ppd-single__rating svg {
+	color: #f59e0b;
+}
+
+.ppd-single__date {
+	color: var(--ppd-muted);
+}
+
+/* Contact card on the right */
+.ppd-single__side {
+	margin-bottom: 28px;
+}
+
+.ppd-sidecard {
+	display: grid;
+	gap: 14px;
+	padding: 14px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 14px;
+	background: var(--ppd-soft);
+}
+
+.ppd-sidecard .ppd-map--single {
+	height: 200px;
+}
+
+.ppd-sidecard__rows {
+	display: grid;
+	gap: 10px;
+	list-style: none;
+	margin: 0;
+	padding: 0 4px;
+	font-size: 0.9rem;
+}
+
+.ppd-sidecard__rows li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.ppd-sidecard__rows svg {
+	flex: 0 0 16px;
+	margin-top: 3px;
+	color: var(--ppd-muted);
+}
+
+.ppd-sidecard__rows a {
+	color: inherit;
+}
+
+.ppd-sidecard__buttons {
+	display: grid;
+	gap: 8px;
+}
+
+.ppd .ppd-button--block {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	border-radius: 999px;
+	font-size: 0.95rem;
+	line-height: 1.2;
+}
+
+.ppd-sidecard .ppd-button--ghost {
+	background: var(--wp--preset--color--base, #fff);
+}
+
+/* Numbered sections: 01 Overview, 02 Details... (numbers follow what is shown) */
+.ppd-single__body {
+	counter-reset: ppdsec;
+	min-width: 0;
+}
+
+.ppd-sec {
+	margin: 0 0 28px;
+}
+
+.ppd-sec__title,
+.ppd-single .ppd-reviews > .ppd-section-title {
+	counter-increment: ppdsec;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 12px;
+	font-size: 1.1rem;
+	line-height: 1.3;
+}
+
+.ppd-sec__title::before,
+.ppd-single .ppd-reviews > .ppd-section-title::before {
+	content: counter(ppdsec, decimal-leading-zero);
+	display: inline-grid;
+	place-items: center;
+	min-width: 28px;
+	height: 20px;
+	padding: 0 4px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 5px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: var(--ppd-muted);
+}
+
+.ppd-sec__box {
+	padding: 18px 20px;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	background: var(--ppd-soft);
+}
+
+.ppd-single__content > :first-child {
+	margin-top: 0;
+}
+
+.ppd-single__content > :last-child {
+	margin-bottom: 0;
+}
+
+.ppd-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 10px;
+	margin: 0;
+}
+
+.ppd-fact {
+	padding: 14px 16px;
+	border: 1px solid var(--ppd-line);
+	border-radius: var(--ppd-radius);
+	background: var(--ppd-soft);
+}
+
+.ppd-fact dt {
+	margin: 0 0 4px;
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--ppd-muted);
+}
+
+.ppd-fact dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.ppd-single .ppd-reviews {
+	margin: 0 0 28px;
+}
+
+.ppd-single .ppd-single__body > .ppd-card-box {
+	margin: 0 0 20px;
+}
+
+.ppd-single .ppd-single__body #ppd-contact .ppd-form {
+	max-width: 560px;
+}
+
+/* Related listings */
+.ppd-related {
+	margin-top: 40px;
+	padding-top: 28px;
+	border-top: 1px solid var(--ppd-line);
+}
+
+.ppd-related__title {
+	margin: 0 0 18px;
+	font-size: 1.35rem;
+}
+
+/* Sold / status badge (classifieds: Sold, jobs: Filled …) */
+.ppd-badge--status,
+.ppd-chip--status {
+	background: #1f2937;
+	border-color: #1f2937;
+	color: #fff;
+}
+
+.ppd-status--sold {
+	color: #1f2937;
+}
+
+/* Min–max range filters (price, salary …) */
+.ppd-search__field--range {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+
+.ppd-search__field--range legend {
+	padding: 0;
+	margin-bottom: 0;
+	float: left;
+	width: 100%;
+}
+
+.ppd-search__range {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.ppd-search__range input {
+	width: 100%;
+	min-width: 0;
+}

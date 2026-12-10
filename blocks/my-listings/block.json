@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pprealestate/my-listings",
+	"title": "My Properties",
+	"category": "widgets",
+	"icon": "id",
+	"description": "A member's own properties with edit, renew and delete, plus their saved favourites.",
+	"keywords": [
+		"directory",
+		"account",
+		"dashboard",
+		"favourites"
+	],
+	"textdomain": "premiumpress-real-estate",
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "pprealestate-frontend"
+}

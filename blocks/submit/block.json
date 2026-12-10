@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pprealestate/submit",
+	"title": "Add a Property Form",
+	"category": "widgets",
+	"icon": "plus-alt",
+	"description": "The form members use to add or edit their own property.",
+	"keywords": [
+		"directory",
+		"submit",
+		"add listing",
+		"form"
+	],
+	"textdomain": "premiumpress-real-estate",
+	"supports": {
+		"html": false,
+		"multiple": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "pprealestate-frontend"
+}

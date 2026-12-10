@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pprealestate/search",
+	"title": "Property Search",
+	"category": "widgets",
+	"icon": "search",
+	"description": "A property search form with results: keyword, status, property type, bedrooms, price, location, distance and a map.",
+	"keywords": [
+		"directory",
+		"search",
+		"map",
+		"near me"
+	],
+	"textdomain": "premiumpress-real-estate",
+	"attributes": {
+		"number": {
+			"type": "number",
+			"default": 12
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"map": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "pprealestate-frontend"
+}

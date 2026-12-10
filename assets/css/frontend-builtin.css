@@ -1,0 +1,546 @@
+/*
+ * PremiumPress Directory — "Built-in design".
+ * Loaded only when Design is set to "Built-in design". Gives the directory pages
+ * the PremiumPress Directory theme's look (fonts, teal buttons, white cards with
+ * pills and ratings, a filter sidebar). Everything is scoped under
+ * body.ppd-builtin .ppd, so the site's header, footer and other pages keep the
+ * WordPress theme's look.
+ */
+
+@font-face { font-family: "PPD Jakarta"; src: url("../fonts/plus-jakarta-sans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "PPD Jakarta"; src: url("../fonts/plus-jakarta-sans-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+body.ppd-builtin .ppd {
+	--ppd-accent: #0d9488;
+	--ppd-accent-dark: #0f766e;
+	--ppd-accent-soft: #ccfbf1;
+	--ppd-ink: #0f172a;
+	--ppd-text: #334155;
+	--ppd-muted: #5b6675;
+	--ppd-line: #e3e8ee;
+	--ppd-field: #dbe2ea;
+	--ppd-soft: #f8fafc;
+	--ppd-radius: 10px;
+	--ppd-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 6px 18px rgba(15, 23, 42, .05);
+	--ppd-head: "PPD Jakarta", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	color: var(--ppd-text);
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+body.ppd-builtin .ppd h2,
+body.ppd-builtin .ppd h3,
+body.ppd-builtin .ppd .ppd-single__title,
+body.ppd-builtin .ppd .ppd-card-box__title,
+body.ppd-builtin .ppd .ppd-section-title {
+	font-family: var(--ppd-head);
+	font-weight: 800;
+	color: var(--ppd-ink);
+	letter-spacing: -.01em;
+}
+
+body.ppd-builtin .ppd a {
+	color: var(--ppd-accent);
+}
+
+/* ---- Buttons ---- */
+body.ppd-builtin .ppd .ppd-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 46px;
+	padding: 0 22px;
+	border: 1px solid var(--ppd-accent);
+	border-radius: 10px;
+	background: var(--ppd-accent);
+	color: #fff;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+
+body.ppd-builtin .ppd .ppd-button:hover,
+body.ppd-builtin .ppd .ppd-button:focus-visible {
+	background: var(--ppd-accent-dark);
+	border-color: var(--ppd-accent-dark);
+	color: #fff;
+}
+
+body.ppd-builtin .ppd .ppd-button--ghost {
+	background: #fff;
+	border-color: var(--ppd-line);
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-button--ghost:hover,
+body.ppd-builtin .ppd .ppd-button--ghost:focus-visible {
+	background: var(--ppd-soft);
+	border-color: var(--ppd-field);
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-button--block {
+	border-radius: 999px;
+	min-height: 48px;
+}
+
+/* ---- Fields ---- */
+body.ppd-builtin .ppd input[type="text"],
+body.ppd-builtin .ppd input[type="search"],
+body.ppd-builtin .ppd input[type="email"],
+body.ppd-builtin .ppd input[type="url"],
+body.ppd-builtin .ppd input[type="tel"],
+body.ppd-builtin .ppd input[type="number"],
+body.ppd-builtin .ppd input[type="date"],
+body.ppd-builtin .ppd input[type="time"],
+body.ppd-builtin .ppd select,
+body.ppd-builtin .ppd textarea {
+	box-sizing: border-box;
+	min-height: 47px;
+	padding: 10px 14px;
+	border: 1px solid var(--ppd-field);
+	border-radius: 10px;
+	background-color: #fff;
+	color: var(--ppd-ink);
+	font: inherit;
+	font-size: 15px;
+	box-shadow: none;
+}
+
+body.ppd-builtin .ppd textarea {
+	min-height: 120px;
+}
+
+body.ppd-builtin .ppd input:focus,
+body.ppd-builtin .ppd select:focus,
+body.ppd-builtin .ppd textarea:focus {
+	outline: 0;
+	border-color: var(--ppd-accent);
+	box-shadow: 0 0 0 3px rgba(13, 148, 136, .15);
+}
+
+body.ppd-builtin .ppd label,
+body.ppd-builtin .ppd .ppd-form__label,
+body.ppd-builtin .ppd legend {
+	color: var(--ppd-ink);
+	font-weight: 600;
+}
+
+/* ---- Search: filter sidebar on the left, results on the right ---- */
+/* The search block's wrapper measures the space, so the sidebar only appears when it fits. */
+body.ppd-builtin :has(> .ppd-search) {
+	container-type: inline-size;
+}
+
+@container (min-width: 860px) {
+	body.ppd-builtin .ppd-search {
+		display: grid;
+		grid-template-columns: 290px minmax(0, 1fr);
+		column-gap: 28px;
+		align-items: start;
+	}
+	body.ppd-builtin .ppd-search > * {
+		grid-column: 2;
+	}
+	body.ppd-builtin .ppd-search > .ppd-search__form {
+		grid-column: 1;
+		grid-row: 1 / span 20;
+		position: sticky;
+		top: 24px;
+		flex-direction: column;
+		align-items: stretch;
+	}
+	body.ppd-builtin .ppd-search .ppd-search__form > * {
+		width: 100%;
+		max-width: none;
+		flex: 0 0 auto;
+	}
+}
+
+body.ppd-builtin .ppd-search__form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin: 0 0 24px;
+	padding: 20px;
+	border: 1px solid #e6ebf1;
+	border-radius: 8px;
+	background: var(--ppd-soft);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+}
+
+body.ppd-builtin .ppd-search__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1 1 200px;
+	margin: 0;
+}
+
+body.ppd-builtin .ppd-search__field label {
+	color: var(--ppd-muted);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+body.ppd-builtin .ppd-search__field input,
+body.ppd-builtin .ppd-search__field select {
+	width: 100%;
+}
+
+body.ppd-builtin .ppd .ppd-locate {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 47px;
+	padding: 0 14px;
+	border: 1px solid var(--ppd-field);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--ppd-ink);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+body.ppd-builtin .ppd .ppd-locate svg {
+	color: var(--ppd-accent);
+}
+
+body.ppd-builtin .ppd .ppd-locate.is-active {
+	border-color: var(--ppd-accent);
+	color: var(--ppd-accent);
+}
+
+body.ppd-builtin .ppd-search__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+	flex: 1 1 100%;
+}
+
+body.ppd-builtin .ppd-search__actions .ppd-button {
+	width: 100%;
+	border-radius: 999px;
+}
+
+body.ppd-builtin .ppd-search__reset {
+	align-self: center;
+	color: var(--ppd-muted) !important;
+	font-size: 14px;
+}
+
+body.ppd-builtin .ppd-search__bar {
+	align-items: center;
+	margin-bottom: 18px;
+}
+
+body.ppd-builtin .ppd-search__count {
+	margin: 0;
+	font-family: var(--ppd-head);
+	font-size: 20px;
+	font-weight: 800;
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-sort select {
+	min-height: 42px;
+	padding-right: 34px;
+}
+
+body.ppd-builtin .ppd .ppd-map--results {
+	border: 1px solid var(--ppd-line);
+	border-radius: 8px;
+}
+
+/* ---- Cards (theme card: pill on the photo, rating by the name, footer row) ---- */
+body.ppd-builtin .ppd .ppd-grid-list {
+	gap: 22px;
+}
+
+body.ppd-builtin .ppd .ppd-card--theme {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid #e6ebf1;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: var(--ppd-shadow);
+	overflow: hidden;
+	transition: box-shadow .2s ease, transform .2s ease;
+}
+
+body.ppd-builtin .ppd .ppd-card--theme:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 2px 4px rgba(15, 23, 42, .05), 0 14px 30px rgba(15, 23, 42, .09);
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 0;
+	background: var(--ppd-soft);
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 0;
+}
+
+body.ppd-builtin .ppd-pill {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	padding: 4px 11px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .92);
+	color: var(--ppd-accent-dark);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.4;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
+}
+
+body.ppd-builtin .ppd-pill--featured {
+	background: #fef3c7;
+	color: #78350f;
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__open {
+	position: absolute;
+	left: 12px;
+	bottom: 12px;
+	top: auto;
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 8px;
+	padding: 18px 20px 16px;
+}
+
+body.ppd-builtin .ppd-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 800;
+	line-height: 1.25;
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__title a {
+	color: var(--ppd-ink);
+	text-decoration: none;
+}
+
+body.ppd-builtin .ppd-card__rating {
+	flex: 0 0 auto;
+	color: #f59e0b;
+	font-size: 14px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__excerpt {
+	margin: 0;
+	color: var(--ppd-muted);
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+body.ppd-builtin .ppd-card__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin-top: auto;
+	padding-top: 8px;
+	font-size: 14px;
+}
+
+body.ppd-builtin .ppd-card__price {
+	color: var(--ppd-accent-dark);
+	font-weight: 700;
+	font-size: 15px;
+}
+
+body.ppd-builtin .ppd-card--theme .ppd-card__place {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	color: var(--ppd-muted);
+}
+
+body.ppd-builtin .ppd .ppd-card__more {
+	margin-left: auto;
+	color: var(--ppd-accent);
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+body.ppd-builtin .ppd .ppd-card__more:hover {
+	text-decoration: underline;
+}
+
+body.ppd-builtin .ppd .ppd-fav {
+	border-color: transparent;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, .15);
+}
+
+body.ppd-builtin .ppd-pagination a,
+body.ppd-builtin .ppd-pagination span {
+	border-radius: 8px;
+}
+
+/* ---- Listing page ---- */
+body.ppd-builtin .ppd-single .ppd-single__title {
+	font-size: clamp(1.8rem, 3vw, 2.1rem);
+	font-weight: 800;
+	letter-spacing: -.02em;
+}
+
+body.ppd-builtin .ppd-single .ppd-single__meta a {
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-action {
+	border-color: var(--ppd-line);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-crumbs a {
+	color: var(--ppd-muted);
+}
+
+body.ppd-builtin .ppd .ppd-sec__title::before,
+body.ppd-builtin .ppd-single .ppd-reviews > .ppd-section-title::before {
+	border: 0;
+	background: var(--ppd-accent-soft);
+	color: var(--ppd-accent-dark);
+	font-weight: 700;
+}
+
+body.ppd-builtin .ppd .ppd-sec__title,
+body.ppd-builtin .ppd-single .ppd-reviews > .ppd-section-title {
+	font-size: 18px;
+}
+
+body.ppd-builtin .ppd .ppd-sec__box,
+body.ppd-builtin .ppd .ppd-fact,
+body.ppd-builtin .ppd .ppd-card-box {
+	border: 1px solid var(--ppd-line);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: var(--ppd-shadow);
+}
+
+body.ppd-builtin .ppd .ppd-fact dd {
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-sidecard {
+	border-color: var(--ppd-line);
+	border-radius: 14px;
+	background: var(--ppd-soft);
+	box-shadow: var(--ppd-shadow);
+}
+
+body.ppd-builtin .ppd .ppd-sidecard__rows svg {
+	color: var(--ppd-accent);
+}
+
+body.ppd-builtin .ppd .ppd-sidecard__rows a {
+	color: var(--ppd-ink);
+}
+
+body.ppd-builtin .ppd .ppd-single__hero {
+	border-radius: 12px;
+}
+
+body.ppd-builtin .ppd .ppd-hours-table tr.is-today th,
+body.ppd-builtin .ppd .ppd-hours-table tr.is-today td {
+	color: var(--ppd-accent-dark);
+}
+
+body.ppd-builtin .ppd .ppd-related__title {
+	font-family: var(--ppd-head);
+	font-weight: 800;
+	color: var(--ppd-ink);
+}
+
+/* ---- Add a listing, My listings, sign-in ---- */
+body.ppd-builtin .ppd .ppd-form__group {
+	margin: 0 0 22px;
+	padding: 22px 24px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: var(--ppd-shadow);
+}
+
+body.ppd-builtin .ppd .ppd-form__group legend {
+	padding: 0 6px;
+	font-family: var(--ppd-head);
+	font-size: 17px;
+	font-weight: 800;
+}
+
+body.ppd-builtin .ppd .ppd-signin {
+	padding: 32px;
+	border: 1px solid var(--ppd-line);
+	border-radius: 14px;
+	background: var(--ppd-soft);
+	text-align: center;
+}
+
+body.ppd-builtin .ppd .ppd-signin p:last-child {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin-bottom: 0;
+}
+
+body.ppd-builtin .ppd .ppd-account__item {
+	border: 1px solid var(--ppd-line);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: var(--ppd-shadow);
+}
+
+body.ppd-builtin .ppd .ppd-status--live {
+	background: var(--ppd-accent-soft);
+	color: var(--ppd-accent-dark);
+}
+
+body.ppd-builtin .ppd .ppd-alert--success {
+	border-color: var(--ppd-accent);
+	background: #f0fdfa;
+	color: var(--ppd-ink);
+}

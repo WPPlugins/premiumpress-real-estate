@@ -1,0 +1,68 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "pprealestate/listings",
+	"title": "Property Listings",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "A grid of properties, optionally filtered by property type, location or tag.",
+	"keywords": [
+		"directory",
+		"listings",
+		"grid"
+	],
+	"textdomain": "premiumpress-real-estate",
+	"attributes": {
+		"number": {
+			"type": "number",
+			"default": 12
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"location": {
+			"type": "string",
+			"default": ""
+		},
+		"tag": {
+			"type": "string",
+			"default": ""
+		},
+		"orderby": {
+			"type": "string",
+			"default": "date",
+			"enum": [
+				"date",
+				"title",
+				"rand",
+				"rating"
+			]
+		},
+		"excerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"pagination": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		],
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "pprealestate-frontend"
+}
